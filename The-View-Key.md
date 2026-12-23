@@ -26,12 +26,14 @@ Without `-dev`, H is the ordinary shadows key for everyone: it switches the shad
 | 5 | WATER/SNOW ALPHA TEST | The colour test view: flat colours you can measure (below) |
 | 6 | WATER MOTION | Only with water: the colour test view with the water coloured by how it flows (below) |
 | 7 | WATER MOTION CHEVRONS | Only with water: the same, with chevrons on the water showing which way it runs (below) |
-| 8 | WATER/SNOW CUT | The snow or water cover worked out by the cut, to compare with the map at the same spot |
-| 9 | OFF | The shadow pass off: no AvPx shadows |
+| 8 | WATER MOTION ON THE PICTURE | Only with water: the normal picture, with the motion colours and the chevrons laid over the real water, where and as high as it is drawn |
+| 9 | WATER/SNOW CUT | The snow or water cover worked out by the cut, to compare with the map at the same spot |
+| 10 | OFF | The shadow pass off: no AvPx shadows |
 
-J then starts the round again. FINAL is passed over when the lighting and the shadows are both off, and the two WATER MOTION views
-when there is no water. In WATER/SNOW ALPHA TEST, WATER MOTION and WATER MOTION CHEVRONS the name shows for 3 seconds after the
-press. After that the test view covers the whole screen, with no HUD, so it can be measured.
+J then starts the round again. FINAL is passed over when the lighting and the shadows are both off, and the three WATER MOTION
+views when there is no water. In WATER/SNOW ALPHA TEST, WATER MOTION and WATER MOTION CHEVRONS the name shows for 3 seconds after
+the press. After that the test view covers the whole screen, with no HUD, so it can be measured. WATER MOTION ON THE PICTURE keeps
+the normal picture and its HUD: the motion colours lie over the water at six tenths, so the water and the floor still show through.
 
 ## H: the shadows
 
