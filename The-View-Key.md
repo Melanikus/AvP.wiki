@@ -29,7 +29,8 @@ Without `-dev`, H is the ordinary shadows key for everyone: it switches the shad
 | 8 | WATER/SNOW CUT | The snow or water cover worked out by the cut, to compare with the map at the same spot |
 | 9 | OFF | The shadow pass off: no AvPx shadows |
 
-J then starts the round again. In WATER/SNOW ALPHA TEST, WATER MOTION and WATER MOTION CHEVRONS the name shows for 3 seconds after the
+J then starts the round again. FINAL is passed over when the lighting and the shadows are both off, and the two WATER MOTION views
+when there is no water. In WATER/SNOW ALPHA TEST, WATER MOTION and WATER MOTION CHEVRONS the name shows for 3 seconds after the
 press. After that the test view covers the whole screen, with no HUD, so it can be measured.
 
 ## H: the shadows
@@ -45,19 +46,20 @@ With `-dev`, H steps through the shadow views:
 | 5 | RED VOLUMES | Every shadowed pixel in red, with every shadow volume drawn over it as red lines |
 | 6 | MASK | What the shadows multiply the picture by: white is untouched, black is full shadow |
 
-H then starts the round again. Only one test view is on at a time: pressing H from a J view leaves that J view, and pressing J
-from a shadow view leaves the shadow view.
+H then starts the round again, so the first press still switches the shadows off, as it always has. Only one test view is on at a
+time: pressing H from a J view leaves that J view, and pressing J from a shadow view starts J's round from the beginning.
 
 ## Console commands
 
-Open the console and type the command. Each one says in the console what it switched to. They work under the same conditions as
-the test views.
+Open the console and type the command on its own to switch it, or with a word to set it. Each one says in the console what it
+switched to. They work under the same conditions as the test views; otherwise the console says the command needs `-dev` and a game
+nobody else is in.
 
 | Command | What it switches | Launch option for the same |
 |---|---|---|
-| `SNOWBALLS` | The snow balls on or off | `-rendersnowballs` |
-| `HEIGHTFOG` | The height fog on or off | `-renderfog=height` |
-| `WALLPATTERN` | The side snow's wall pattern: WORLD or OLD | `-rendersnowwallpattern=world` or `=old` |
+| `SNOWBALLS` `ON` / `OFF` | The snow balls on or off | `-rendersnowballs` |
+| `HEIGHTFOG` `ON` / `OFF` | The height fog on or off | `-renderfog=height` |
+| `WALLPATTERN` `WORLD` / `OLD` | The side snow's wall pattern | `-rendersnowwallpattern=world` or `=old` |
 
 ## WATER/SNOW PASSES colours
 
