@@ -7,4 +7,4 @@ Welcome to the AvP wiki!
 ## Testing AvPx
 
 - [The Tester's Mark](The-Testers-Mark): press F2 to save a picture and your place in the log, and how to send them to us.
-- [The view key (J)](The-View-Key): the test views for shadows, snow and water, in order, and what each colour means.
+- [The view keys (J and H)](The-View-Key): the test views for the picture, snow, water and shadows, in order, the console commands, and what each colour means.

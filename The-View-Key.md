@@ -1,42 +1,63 @@
-# The view key (J)
+# The view keys (J and H)
 
-AvPx has test views that show what the renderer is doing: the shadows, the snow and the water. Press **J** to step to the next
-view. Each press shows the view's name at the top of the screen and writes it in the log (`VIEW: ...`).
+AvPx has test views that show what the renderer is doing: the shadows, the snow and the water. Two keys step through them:
+**J** for the picture, the snow and the water, and **H** for the shadows. Hold **Shift** with either key to step back one view
+(Shift also walks). Each press shows the view's name at the top of the screen and writes it in the log (`VIEW: ...`).
 
-## When J works
+## When they work
 
 - The game must be started with **`-dev`**.
-- In **single player**, or in a **skirmish with nobody else in it**. In any game another person can be in, the view key is off:
-  some of these views show things through walls.
-- J is the default. You can choose another key on the rendering page of the options.
-- The shadow views need a screen mode with stencil bits. Without them, J does nothing, and the log says
+- In **single player**, or in a **skirmish with nobody else in it**. In any game another person can be in, the test views are off:
+  some of them show things through walls.
+- J and H are the defaults. You can choose other keys on the rendering page of the options.
+- The shadow views need a screen mode with stencil bits. Without them, the log says
   `toy-shadows: the depth buffer has no stencil bits`.
 
-## The round
+Without `-dev`, H is the ordinary shadows key for everyone: it switches the shadows on and off, as it always has.
 
-Start from the normal picture (OFF) and press J. After the last view, J goes back to OFF and puts every setting back the way the
-game started.
+## J: the picture, the snow and the water
 
 | Press | View | What it shows |
 |---|---|---|
-| 1 | FINAL | The normal picture, with shadows |
-| 2 | EDGES | Each light's shadow volumes as lines, in that light's colour |
-| 3 | POLYGONS | Each light's shadowed pixels filled in that light's colour, blended so overlaps show |
-| 4 | RED VOLUMES | Every shadowed pixel in red, with every shadow volume drawn over it as red lines |
-| 5 | MASK | What the shadows multiply the picture by: white is untouched, black is full shadow |
-| 6 | NORMALS | Which way each pixel faces |
-| 7 | NORMAL LINES | Each surface's normal stood up in the level as a line, so you can walk up to a dark patch and see what the lights were told |
-| 8 | SNOW PASSES | The normal picture with every layer of snow and water in its own colour (below) |
-| 9 | SNOW ALPHA TEST | The colour test view: flat colours you can measure (below) |
-| 10 | WATER MOTION | Only with water: the colour test view with the water coloured by how it flows (below) |
-| 11 | SNOW CUT | The snow cover worked out by the cut, to compare with the map at the same spot |
-| 12 | SNOW NO BALLS (or SNOW BALLS ON) | The snow balls switched the other way from how the game started |
-| 13 | FOG | The height fog switched on |
-| 14 | SNOW WALL PATTERN | The side snow's wall pattern switched the other way (WORLD or OLD) |
-| 15 | OFF | Back to the normal picture |
+| 1 | FINAL | The normal AvPx picture: lighting and shadows as the L and H keys set them |
+| 2 | NORMALS | Which way each pixel faces |
+| 3 | NORMAL LINES | Each surface's normal stood up in the level as a line, so you can walk up to a dark patch and see what the lights were told |
+| 4 | SNOW PASSES | The normal picture with every layer of snow and water in its own colour (below) |
+| 5 | SNOW ALPHA TEST | The colour test view: flat colours you can measure (below) |
+| 6 | WATER MOTION | Only with water: the colour test view with the water coloured by how it flows (below) |
+| 7 | WATER MOTION CHEVRONS | Only with water: the same, with chevrons on the water showing which way it runs (below) |
+| 8 | SNOW CUT | The snow cover worked out by the cut, to compare with the map at the same spot |
+| 9 | OFF | The shadow pass off: no AvPx shadows |
 
-In SNOW ALPHA TEST and WATER MOTION the name shows for 3 seconds after the press. After that the test view covers the whole
-screen, with no HUD, so it can be measured.
+J then starts the round again. In SNOW ALPHA TEST, WATER MOTION and WATER MOTION CHEVRONS the name shows for 3 seconds after the
+press. After that the test view covers the whole screen, with no HUD, so it can be measured.
+
+## H: the shadows
+
+With `-dev`, H steps through the shadow views:
+
+| Press | View | What it shows |
+|---|---|---|
+| 1 | SHADOWS ON | The shadows drawn as normal |
+| 2 | SHADOWS OFF | No shadows |
+| 3 | EDGES | Each light's shadow volumes as lines, in that light's colour |
+| 4 | POLYGONS | Each light's shadowed pixels filled in that light's colour, blended so overlaps show |
+| 5 | RED VOLUMES | Every shadowed pixel in red, with every shadow volume drawn over it as red lines |
+| 6 | MASK | What the shadows multiply the picture by: white is untouched, black is full shadow |
+
+H then starts the round again. Only one test view is on at a time: pressing H from a J view leaves that J view, and pressing J
+from a shadow view leaves the shadow view.
+
+## Console commands
+
+Open the console and type the command. Each one says in the console what it switched to. They work under the same conditions as
+the test views.
+
+| Command | What it switches | Launch option for the same |
+|---|---|---|
+| `SNOWBALLS` | The snow balls on or off | `-rendersnowballs` |
+| `HEIGHTFOG` | The height fog on or off | `-renderfog=height` |
+| `WALLPATTERN` | The side snow's wall pattern: WORLD or OLD | `-rendersnowwallpattern=world` or `=old` |
 
 ## SNOW PASSES colours
 
@@ -77,3 +98,7 @@ The water's real flow, read on the graphics card at each pixel.
 | Violet | Running toward -z |
 
 The brighter the colour, the faster the water: the brightest channel is `64 + 191 x log2(1 + mm/s) / log2(10001)`.
+
+In WATER MOTION CHEVRONS, a chevron lies flat on the water in every square metre where it runs, pointing the way it runs. Each
+chevron is drawn in the colour the water under it doesn't have (green water gets a red and blue chevron), so it always stands out.
+Still water has none.
