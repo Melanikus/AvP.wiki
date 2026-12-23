@@ -22,14 +22,14 @@ Without `-dev`, H is the ordinary shadows key for everyone: it switches the shad
 | 1 | FINAL | The normal AvPx picture: lighting and shadows as the L and H keys set them |
 | 2 | NORMALS | Which way each pixel faces |
 | 3 | NORMAL LINES | Each surface's normal stood up in the level as a line, so you can walk up to a dark patch and see what the lights were told |
-| 4 | SNOW PASSES | The normal picture with every layer of snow and water in its own colour (below) |
-| 5 | SNOW ALPHA TEST | The colour test view: flat colours you can measure (below) |
+| 4 | WATER/SNOW PASSES | The normal picture with every layer of snow and water in its own colour (below) |
+| 5 | WATER/SNOW ALPHA TEST | The colour test view: flat colours you can measure (below) |
 | 6 | WATER MOTION | Only with water: the colour test view with the water coloured by how it flows (below) |
 | 7 | WATER MOTION CHEVRONS | Only with water: the same, with chevrons on the water showing which way it runs (below) |
-| 8 | SNOW CUT | The snow cover worked out by the cut, to compare with the map at the same spot |
+| 8 | WATER/SNOW CUT | The snow or water cover worked out by the cut, to compare with the map at the same spot |
 | 9 | OFF | The shadow pass off: no AvPx shadows |
 
-J then starts the round again. In SNOW ALPHA TEST, WATER MOTION and WATER MOTION CHEVRONS the name shows for 3 seconds after the
+J then starts the round again. In WATER/SNOW ALPHA TEST, WATER MOTION and WATER MOTION CHEVRONS the name shows for 3 seconds after the
 press. After that the test view covers the whole screen, with no HUD, so it can be measured.
 
 ## H: the shadows
@@ -59,7 +59,7 @@ the test views.
 | `HEIGHTFOG` | The height fog on or off | `-renderfog=height` |
 | `WALLPATTERN` | The side snow's wall pattern: WORLD or OLD | `-rendersnowwallpattern=world` or `=old` |
 
-## SNOW PASSES colours
+## WATER/SNOW PASSES colours
 
 | Colour | What it is |
 |---|---|
@@ -68,7 +68,7 @@ the test views.
 | Green | Side snow on walls |
 | Cyan | The flood |
 
-## SNOW ALPHA TEST colours
+## WATER/SNOW ALPHA TEST colours
 
 Everything is a flat colour, so a picture of this view can be counted pixel by pixel.
 
